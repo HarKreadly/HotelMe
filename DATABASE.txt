@@ -1,0 +1,161 @@
+CREATE DATABASE hotelme,
+
+CREATE TABLE Client(
+    Id_Client INT AUTO_INCREMENT PRIMARY KEY,
+    Full_Name VARCHAR(50),
+    Gender VARCHAR(20),
+    Birth_Date DATE,
+    Age INT,
+    Country VARCHAR(25),
+    City VARCHAR(25),
+    Address VARCHAR(25),
+    Phone VARCHAR(15),
+    Email VARCHAR(100),
+    Other_Details TEXT
+);
+
+CREATE TABLE Room_Type (
+    Id_RoomType INT AUTO_INCREMENT PRIMARY KEY,
+    Room_Type VARCHAR(50),
+    Room_Type_Photo LONGBLOB,
+    Description TEXT
+);
+
+CREATE TABLE Room_Capacity (
+    Id_Capacity INT AUTO_INCREMENT PRIMARY KEY,
+    Capacity_Title VARCHAR(150),
+    Capacity_Number INT
+);
+
+CREATE TABLE Room_Rate (
+    Id_Rate INT AUTO_INCREMENT PRIMARY KEY,
+    Base_Price_Per_Night DECIMAL,
+    Base_Price_Per_Stay DECIMAL,
+    Night_Price DECIMAL,
+    Stay_Price DECIMAL
+);
+
+CREATE TABLE Room(
+    Id_Room INT AUTO_INCREMENT PRIMARY KEY,
+    Room_Number VARCHAR(30),
+    Number_Of_Adults_Children INT,
+    Room_Reinforcement BOOLEAN,
+    Room_Floor INT,
+    Room_Photo LONGBLOB,
+    Number_Of_Beds INT,
+    Id_RoomType INT,
+    FOREIGN KEY (Id_RoomType) REFERENCES Room_Type(Id_RoomType),
+    Id_Capacity INT,
+    FOREIGN KEY (Id_Capacity) REFERENCES Room_Capacity(Id_Capacity),
+    Id_Rate INT,
+    FOREIGN KEY (Id_Rate) REFERENCES Room_Rate(Id_Rate)
+);
+
+CREATE TABLE Reservation(
+    Id_Reservation INT AUTO_INCREMENT PRIMARY KEY,
+    Reservation_Code VARCHAR(30),
+    Reservation_DateTime DATETIME,
+    Arrival_Date DATE,
+    Departure_Date DATE,
+    Number_Of_Days INT,
+    Number_Of_Adults_Children INT,
+    Total_Amount DECIMAL,
+    Status VARCHAR(20),
+    Id_Client INT,
+    FOREIGN KEY (Id_Client) REFERENCES Client(Id_Client),
+    Id_Room INT,
+    FOREIGN KEY (Id_Room) REFERENCES Room(Id_Room)
+);
+
+CREATE TABLE Users_App (
+    User_Id INT AUTO_INCREMENT PRIMARY KEY,
+    First_Name VARCHAR(50),
+    Last_Name VARCHAR(50),
+    Username VARCHAR(100),
+    Password VARCHAR(100),
+    User_Type VARCHAR(50),
+    Status VARCHAR(10)
+);
+
+
+// VERSION 2 OF DATABASE SCHEMA.
+CREATE DATABASE hotelme;
+
+USE hotelme;
+
+CREATE TABLE Client (
+    Id_Client INT AUTO_INCREMENT PRIMARY KEY,
+    Full_Name VARCHAR(50) NOT NULL,
+    Gender VARCHAR(20),
+    Birth_Date DATE,
+    Age INT,
+    Country VARCHAR(25),
+    City VARCHAR(25),
+    Address VARCHAR(100), -- Increased length for address
+    Phone VARCHAR(15),
+    Email VARCHAR(100),
+    Other_Details TEXT
+);
+
+CREATE TABLE Room_Type (
+    Id_RoomType INT AUTO_INCREMENT PRIMARY KEY,
+    Room_Type VARCHAR(50) NOT NULL,
+    Room_Type_Photo LONGBLOB,
+    Description TEXT
+);
+
+CREATE TABLE Room_Capacity (
+    Id_Capacity INT AUTO_INCREMENT PRIMARY KEY,
+    Capacity_Title VARCHAR(150) NOT NULL,
+    Capacity_Number INT NOT NULL
+);
+
+CREATE TABLE Room_Rate (
+    Id_Rate INT AUTO_INCREMENT PRIMARY KEY,
+    Base_Price_Per_Night DECIMAL(10, 2), -- Specified precision and scale
+    Base_Price_Per_Stay DECIMAL(10, 2),  -- Specified precision and scale
+    Night_Price DECIMAL(10, 2),          -- Specified precision and scale
+    Stay_Price DECIMAL(10, 2)            -- Specified precision and scale
+);
+
+CREATE TABLE Room (
+    Id_Room INT AUTO_INCREMENT PRIMARY KEY,
+    Room_Number VARCHAR(30) NOT NULL,
+    Number_Of_Adults_Children INT,
+    Room_Reinforcement BOOLEAN,
+    Room_Floor INT,
+    Room_Photo LONGBLOB,
+    Number_Of_Beds INT,
+    Id_RoomType INT,
+    FOREIGN KEY (Id_RoomType) REFERENCES Room_Type(Id_RoomType),
+    Id_Capacity INT,
+    FOREIGN KEY (Id_Capacity) REFERENCES Room_Capacity(Id_Capacity),
+    Id_Rate INT,
+    FOREIGN KEY (Id_Rate) REFERENCES Room_Rate(Id_Rate)
+);
+
+CREATE TABLE Reservation (
+    Id_Reservation INT AUTO_INCREMENT PRIMARY KEY,
+    Reservation_Code VARCHAR(30) NOT NULL,
+    Reservation_DateTime DATETIME,
+    Arrival_Date DATE,
+    Departure_Date DATE,
+    Number_Of_Days INT,
+    Number_Of_Adults_Children INT,
+    Total_Amount DECIMAL(10, 2), -- Specified precision and scale
+    Status VARCHAR(20),
+    Id_Client INT,
+    FOREIGN KEY (Id_Client) REFERENCES Client(Id_Client),
+    Id_Room INT,
+    FOREIGN KEY (Id_Room) REFERENCES Room(Id_Room)
+);
+
+CREATE TABLE Users_App (
+    User_Id INT AUTO_INCREMENT PRIMARY KEY,
+    First_Name VARCHAR(50) NOT NULL,
+    Last_Name VARCHAR(50) NOT NULL,
+    Username VARCHAR(100) NOT NULL UNIQUE,
+    Password VARCHAR(100) NOT NULL,
+    User_Type VARCHAR(50),
+    Status VARCHAR(10)
+);
